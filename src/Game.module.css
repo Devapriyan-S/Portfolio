@@ -1,0 +1,17 @@
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0a14;
+  cursor: none;
+}
+
+.canvasWrapper {
+  position: absolute;
+  inset: 0;
+}
+
+/* Custom cursor as crosshair */
+.game:focus-within {
+  outline: none;
+}

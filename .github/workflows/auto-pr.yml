@@ -1,0 +1,76 @@
+name: Auto Create PR
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'bug/**'
+      - 'release/**'
+
+jobs:
+  create-pr:
+    name: Open Pull Request
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Determine PR details
+        id: pr-meta
+        run: |
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          echo "branch=$BRANCH" >> $GITHUB_OUTPUT
+
+          if [[ "$BRANCH" == feature/* ]]; then
+            TYPE="✨ Feature"
+            LABEL="feature"
+          elif [[ "$BRANCH" == bug/* ]]; then
+            TYPE="🐛 Bug Fix"
+            LABEL="bug"
+          elif [[ "$BRANCH" == release/* ]]; then
+            TYPE="🚀 Release"
+            LABEL="release"
+          else
+            TYPE="🔧 Update"
+            LABEL="update"
+          fi
+
+          echo "type=$TYPE"   >> $GITHUB_OUTPUT
+          echo "label=$LABEL" >> $GITHUB_OUTPUT
+
+          # Build a readable title from branch name
+          SLUG="${BRANCH#*/}"
+          TITLE=$(echo "$SLUG" | tr '-' ' ' | sed 's/\b./\u&/g')
+          echo "title=$TITLE" >> $GITHUB_OUTPUT
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: ${{ steps.pr-meta.outputs.branch }}
+          title: "${{ steps.pr-meta.outputs.type }}: ${{ steps.pr-meta.outputs.title }}"
+          body: |
+            ## ${{ steps.pr-meta.outputs.type }}
+
+            **Branch:** `${{ steps.pr-meta.outputs.branch }}`
+
+            ### What changed?
+            <!-- Describe the changes made in this PR -->
+
+            ### Test checklist
+            - [ ] All existing tests pass
+            - [ ] New tests added for new functionality
+            - [ ] Build succeeds
+
+            ### Screenshots (if UI change)
+            <!-- Add screenshots here -->
+
+            ---
+            _Auto-generated PR — please review before merging to `main`._
+          labels: ${{ steps.pr-meta.outputs.label }}
+          draft: false

@@ -1,0 +1,205 @@
+/* ============================================================
+   RPG PORTFOLIO — Global Styles
+   ============================================================ */
+
+:root {
+  /* RPG Color Palette */
+  --rpg-gold: #f0c040;
+  --rpg-gold-dark: #c8a020;
+  --rpg-bg: #0d0d1a;
+  --rpg-bg-card: #111128;
+  --rpg-bg-panel: #1a1a35;
+  --rpg-border: #2a2a5a;
+  --rpg-border-gold: #f0c04060;
+  --rpg-text: #e8e8f8;
+  --rpg-text-muted: #8888aa;
+  --rpg-accent: #7c5cbf;
+  --rpg-accent-light: #a07de0;
+  --rpg-hp: #e05050;
+  --rpg-xp: #50c878;
+  --rpg-mp: #4090e0;
+
+  /* Skill category colors */
+  --cat-backend: #e05050;
+  --cat-frontend: #50c878;
+  --cat-database: #4090e0;
+  --cat-devops: #e08830;
+  --cat-ai: #a07de0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--rpg-bg);
+  color: var(--rpg-text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--rpg-bg); }
+::-webkit-scrollbar-thumb { background: var(--rpg-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rpg-accent); }
+
+/* Typography */
+h1, h2, h3 { font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+
+.rpg-title {
+  font-family: 'Cinzel', serif;
+  color: var(--rpg-gold);
+  text-shadow: 0 0 20px #f0c04060;
+}
+
+/* Pixel text for special elements */
+.pixel-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  line-height: 1.8;
+}
+
+/* Section wrapper */
+.section {
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* RPG Panel */
+.rpg-panel {
+  background: var(--rpg-bg-card);
+  border: 1px solid var(--rpg-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.rpg-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f0c04008 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Corner decoration */
+.rpg-panel-title {
+  font-family: 'Cinzel', serif;
+  color: var(--rpg-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rpg-border-gold);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* XP Bar */
+.xp-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.xp-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--rpg-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+
+/* Stars */
+.star-rating span { font-size: 0.9rem; }
+
+/* Glowing text */
+.glow-gold {
+  text-shadow: 0 0 12px var(--rpg-gold), 0 0 30px #f0c04040;
+}
+
+/* Button RPG style */
+.rpg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--rpg-accent), #5a3a9f);
+  color: var(--rpg-text);
+  border: 1px solid var(--rpg-accent-light);
+  padding: 0.6rem 1.4rem;
+  border-radius: 3px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.rpg-btn:hover {
+  background: linear-gradient(135deg, var(--rpg-accent-light), var(--rpg-accent));
+  box-shadow: 0 0 16px #a07de060;
+  transform: translateY(-1px);
+}
+
+.rpg-btn-gold {
+  background: linear-gradient(135deg, var(--rpg-gold-dark), #a07800);
+  border-color: var(--rpg-gold);
+  color: #0d0d1a;
+  font-weight: 700;
+}
+
+.rpg-btn-gold:hover {
+  box-shadow: 0 0 16px #f0c04060;
+}
+
+/* Floating particles bg */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Section divider */
+.section-divider {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--rpg-border);
+  font-size: 1.5rem;
+  letter-spacing: 0.5rem;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-epic    { background: #5a3a9f44; border: 1px solid var(--rpg-accent); color: var(--rpg-accent-light); }
+.badge-active  { background: #50c87822; border: 1px solid var(--rpg-xp); color: var(--rpg-xp); }
+.badge-done    { background: #f0c04022; border: 1px solid var(--rpg-gold); color: var(--rpg-gold); }
