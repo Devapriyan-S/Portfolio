@@ -1,0 +1,248 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.questBanner {
+  color: var(--rpg-gold);
+  letter-spacing: 0.4em;
+  margin-bottom: 2.5rem;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+.card {
+  display: flex;
+  gap: 2.5rem;
+  background: var(--rpg-bg-card);
+  border: 1px solid var(--rpg-border-gold);
+  border-radius: 6px;
+  padding: 2.5rem;
+  max-width: 860px;
+  width: 100%;
+  box-shadow: 0 0 40px #f0c04015, 0 0 80px #00000080;
+  position: relative;
+}
+
+/* Corner ornaments */
+.card::before,
+.card::after {
+  content: '✦';
+  position: absolute;
+  color: var(--rpg-gold-dark);
+  font-size: 1.2rem;
+}
+.card::before { top: 0.6rem; left: 0.8rem; }
+.card::after  { bottom: 0.6rem; right: 0.8rem; }
+
+/* Avatar column */
+.avatarCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 120px;
+}
+
+.avatarFrame {
+  width: 110px;
+  height: 110px;
+  border: 2px solid var(--rpg-gold-dark);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a35, #0d0d1a);
+  box-shadow: inset 0 0 20px #00000060, 0 0 20px #f0c04015;
+}
+
+.avatarEmoji { font-size: 3.5rem; }
+
+.classTag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.classLabel {
+  color: var(--rpg-text-muted);
+  font-size: 0.5rem !important;
+  letter-spacing: 0.2em;
+}
+
+.className {
+  font-family: 'Cinzel', serif;
+  color: var(--rpg-accent-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* Character sheet */
+.sheet { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.heroName {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.1em;
+}
+
+.lvlBadge {
+  background: var(--rpg-accent);
+  color: var(--rpg-text);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  font-size: 0.55rem !important;
+  white-space: nowrap;
+}
+
+.title {
+  color: var(--rpg-text-muted);
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-top: -0.5rem;
+}
+
+/* Stats */
+.stats { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.statLabel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--rpg-text-muted);
+  width: 1.8rem;
+}
+
+.statTrack {
+  flex: 1;
+  height: 10px;
+  background: var(--rpg-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.statFill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 1.2s ease-out;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.statValue {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  color: var(--rpg-text-muted);
+  min-width: 4.5rem;
+  text-align: right;
+}
+
+/* XP */
+.xpBlock { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.xpHeader {
+  display: flex;
+  justify-content: space-between;
+}
+
+.xpTrack {
+  height: 6px;
+  background: var(--rpg-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.xpFill {
+  height: 100%;
+  background: var(--rpg-xp);
+  border-radius: 3px;
+  transition: width 1.5s ease-out;
+  box-shadow: 0 0 8px var(--rpg-xp);
+}
+
+.xpNumbers {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  color: var(--rpg-xp);
+  text-align: right;
+}
+
+/* Bio */
+.bio {
+  color: var(--rpg-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  border-left: 2px solid var(--rpg-border-gold);
+  padding-left: 0.8rem;
+  font-style: italic;
+}
+
+/* Guild */
+.guild {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--rpg-bg-panel);
+  border: 1px solid var(--rpg-border);
+  border-radius: 3px;
+  padding: 0.6rem 1rem;
+}
+
+.guildIcon { font-size: 1.2rem; }
+
+.guildLabel {
+  display: block;
+  color: var(--rpg-text-muted);
+  font-size: 0.45rem !important;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.2rem;
+}
+
+.guildName {
+  font-family: 'Cinzel', serif;
+  color: var(--rpg-gold);
+  font-size: 0.85rem;
+}
+
+/* CTAs */
+.ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+/* Scroll hint */
+.scrollHint {
+  margin-top: 2.5rem;
+  color: var(--rpg-text-muted);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+@media (max-width: 640px) {
+  .card { flex-direction: column; align-items: center; padding: 1.5rem; }
+  .avatarCol { flex-direction: row; min-width: unset; }
+  .heroName { font-size: 1.4rem; }
+}

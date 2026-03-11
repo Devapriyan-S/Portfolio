@@ -1,0 +1,103 @@
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1.6rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--rpg-gold-dark), var(--rpg-border));
+}
+
+.card {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 0 2.5rem 0;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 3.2rem;
+  height: 3.2rem;
+  background: var(--rpg-bg-panel);
+  border: 2px solid var(--rpg-gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 1;
+  box-shadow: 0 0 12px #f0c04020;
+}
+
+.content {
+  flex: 1;
+  background: var(--rpg-bg-card);
+  border: 1px solid var(--rpg-border);
+  border-radius: 4px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: 'Cinzel', serif;
+  color: var(--rpg-gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.org {
+  color: var(--rpg-accent-light);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+}
+
+.duration {
+  color: var(--rpg-text-muted);
+  font-size: 0.45rem !important;
+  letter-spacing: 0.1em;
+}
+
+.desc {
+  color: var(--rpg-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 480px) {
+  .timeline::before { left: 1.2rem; }
+  .dot { width: 2.4rem; height: 2.4rem; font-size: 0.9rem; }
+}
